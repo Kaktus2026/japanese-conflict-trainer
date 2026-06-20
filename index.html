@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日语高压场景沟通训练器</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--soft:#f1f5f9;--muted:#64748b;--text:#0f172a;--border:#e2e8f0;--accent:#10b981;--dark:#0f172a;--warn-bg:#fffbeb;--warn-border:#fde68a;--shadow:0 12px 30px rgba(15,23,42,.06);--r:24px}
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Yu Gothic","Noto Sans JP","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}.container{max-width:1400px;margin:0 auto;padding:18px}h1{margin:0 0 10px;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.02em}.lead{color:var(--muted);max-width:1040px;font-size:16px}.alert{margin-top:18px;border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:16px;padding:14px 16px;color:#854d0e;font-size:14px}.layout{display:grid;grid-template-columns:380px 1fr;gap:22px;margin-top:22px;align-items:start}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.card-head{padding:22px 22px 10px}.card-title{font-size:22px;font-weight:800;margin:0 0 4px}.card-desc{margin:0;color:var(--muted);font-size:14px}.card-body{padding:18px 22px 22px}.grid{display:grid;gap:18px}.field label{display:block;margin-bottom:8px;font-size:14px;font-weight:700}select,input[type=range]{width:100%}select{padding:12px 14px;border-radius:16px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:15px}input[type=range]{accent-color:var(--accent)}.small{font-size:12px;color:var(--muted);margin-top:6px}.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--border);border-radius:18px;background:#fff;cursor:pointer}.toggle b{font-size:14px}.switch{position:relative;width:58px;height:30px;border-radius:999px;background:#cbd5e1;flex:0 0 auto;transition:background .2s ease}.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.13);transition:transform .2s ease}.switch.on{background:var(--accent)}.switch.on:after{transform:translateX(28px)}.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{appearance:none;border:none;background:var(--dark);color:#fff;border-radius:18px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:700}.btn:hover{opacity:.94}.btn.secondary{background:#e2e8f0;color:#0f172a}.btn.green{background:var(--accent);color:#052e24}.btn.light{background:#fff;color:#0f172a;border:1px solid rgba(255,255,255,.18)}.status{font-size:13px;color:var(--muted)}.mode-box{border:1px dashed #cbd5e1;border-radius:18px;padding:12px 14px;background:#fff}.mode-title{font-size:13px;font-weight:800;margin-bottom:6px}.mode-desc{font-size:13px;color:var(--muted)}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px;background:linear-gradient(135deg,#0f172a,#334155);color:#fff;flex-wrap:wrap}.scene-tag{color:rgba(255,255,255,.8);font-size:14px}.scene-title{font-size:clamp(24px,3vw,32px);font-weight:800;margin:2px 0 4px}.scene-context{color:rgba(255,255,255,.82);font-size:14px}.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.timer-box{min-width:120px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}.timer-box.running{background:rgba(16,185,129,.18);border-color:rgba(167,243,208,.36)}.timer-label{font-size:12px;color:rgba(255,255,255,.8)}.timer-value{font-size:32px;font-weight:800;line-height:1.1}.main-stack{display:grid;gap:22px}.two-col,.subgrid,.record-grid,.bottom-grid,.phrase-grid{display:grid;gap:18px}.two-col{grid-template-columns:1fr 1fr}.subgrid{grid-template-columns:1fr 1fr}.record-grid{grid-template-columns:1.1fr .9fr}.bottom-grid{grid-template-columns:1.05fr .95fr}.phrase-grid{grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid var(--border);border-radius:24px;background:var(--soft);overflow:hidden}.panel-head{padding:18px 18px 8px;display:flex;align-items:start;justify-content:space-between;gap:10px}.panel-title{font-size:19px;font-weight:800;margin:0 0 4px}.panel-badge{color:var(--muted);font-size:13px}.panel-body{padding:0 18px 18px}.speech-box{min-height:148px;border:1px solid var(--border);border-radius:18px;background:#fff;padding:16px}.speech-text{font-size:18px;font-weight:750;line-height:1.75}.translation{margin-top:12px;font-size:14px;color:var(--muted)}.muted-note{font-size:14px;color:var(--muted)}.outline-box{background:#fff;border:1px dashed #cbd5e1;border-radius:18px;padding:16px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tag{background:#eef2ff;color:#3730a3;border-radius:999px;font-size:12px;padding:6px 10px}.meter{width:100%;height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden}.meter>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#10b981,#34d399);transition:width .2s ease}.audio-card{border:1px solid var(--border);border-radius:18px;padding:14px;background:#fff}.audio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}audio{width:100%;margin-top:12px}.group{background:var(--soft);border:1px solid var(--border);border-radius:20px;padding:14px}.group-title{font-weight:800;margin-bottom:10px}.phrase-item{width:100%;text-align:left;border:1px solid var(--border);background:#fff;border-radius:16px;padding:12px 13px;margin-bottom:10px;cursor:pointer}.phrase-item:last-child{margin-bottom:0}.phrase-jp{font-size:14px;font-weight:700;line-height:1.65}.phrase-zh{font-size:12px;color:var(--muted);margin-top:4px}.tip-box{padding:15px 16px;background:var(--soft);border:1px solid var(--border);border-radius:18px}.tip-box.green{background:#ecfdf5;border-color:#bbf7d0}.tip-title{font-weight:800;margin-bottom:6px}ul{margin:0;padding-left:18px}li{margin:6px 0}@media(max-width:1160px){.layout,.two-col,.subgrid,.record-grid,.bottom-grid,.phrase-grid{grid-template-columns:1fr}}@media(max-width:780px){.container{padding:14px}.btn-row{grid-template-columns:1fr}.card-head,.card-body,.hero,.panel-head,.panel-body{padding-left:16px;padding-right:16px}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <section>
+    <h1>日语高压场景沟通训练器</h1>
+    <div class="lead">By 抽象的Kaktus🌵 · 日语口语版：海外生活场景找茬与回怼</div>
+    <div class="alert">目标：维护自身权益、积极解决沟通问题。所有回怼均保持礼貌、坚定，不辱骂、不犯法、不威胁。日语场景中，保持敬语和缓和语气尤其重要，否则容易被认为“没礼貌”而不是“外语不熟练”。</div>
+  </section>
+  <div class="layout">
+    <aside class="card"><div class="card-head"><div class="card-title">训练设置</div><p class="card-desc">选择场景、语速与日语口语风格</p></div><div class="card-body grid">
+      <div class="field"><label for="sceneSelect">场景</label><select id="sceneSelect"></select></div>
+      <div class="field"><label for="modeSelect">口语风格模式</label><select id="modeSelect"><option value="standard">标准</option><option value="daily">日常口语</option><option value="impatient">不耐烦</option><option value="sarcastic">阴阳怪气</option></select></div>
+      <div class="mode-box"><div class="mode-title">当前模式说明</div><div class="mode-desc" id="modeDesc">—</div></div>
+      <div class="field"><label for="speedRange">基础语速：<span id="speedLabel">1.00x</span></label><input id="speedRange" type="range" min="0.80" max="1.35" step="0.05" value="1.00" /></div>
+      <button type="button" class="toggle" id="toggleSubtitles"><b>字幕（日语）</b><span class="switch" id="switchSubtitles"></span></button>
+      <button type="button" class="toggle" id="toggleChinese"><b>中文提示</b><span class="switch on" id="switchChinese"></span></button>
+      <div class="btn-row"><button class="btn" id="btnNext">换一组</button><button class="btn secondary" id="btnReset">重置</button></div>
+      <div class="status" id="voiceStatus">语音状态：正在等待浏览器可用的日语语音…</div><div class="status" id="recordingStatus">录音状态：待机</div>
+    </div></aside>
+    <main class="main-stack">
+      <section class="card"><div class="hero"><div><div class="scene-tag">当前场景</div><div class="scene-title" id="sceneTitle">—</div><div class="scene-context" id="sceneContext">—</div><div class="tags" id="modeTags"></div></div><div class="top-actions"><div class="timer-box" id="timerBox"><div class="timer-label">反应倒计时</div><div class="timer-value" id="timerValue">8s</div></div><button class="btn light" id="btnStart">开始 8 秒训练</button></div></div>
+        <div class="card-body grid"><div class="two-col">
+          <section class="panel"><div class="panel-head"><div><div class="panel-title">对方的话（当前模式）</div><div class="panel-badge">听力输入</div></div><button class="btn secondary" id="playOpener">播放</button></div><div class="panel-body"><div class="speech-box"><div class="speech-text" id="openerText">—</div><div class="muted-note" id="openerNoSubtitle" style="display:none;">字幕已关闭。请点击播放，仅通过听力判断内容。</div><div class="translation" id="openerZh"></div></div></div></section>
+          <section class="panel"><div class="panel-head"><div><div class="panel-title">你的稳健回应</div><div class="panel-badge">推荐说法</div></div><button class="btn secondary" id="playResponse">播放</button></div><div class="panel-body"><div class="speech-box"><div class="speech-text" id="responseText">—</div><div class="translation" id="responseZh"></div></div></div></section>
+        </div><div class="subgrid">
+          <section class="panel"><div class="panel-head"><div><div class="panel-title">更强硬但仍然安全的边界表达</div><div class="panel-badge">适合对方持续无礼或拒绝解决时使用</div></div></div><div class="panel-body grid"><div class="speech-box" style="min-height:auto;"><div class="speech-text" id="strongerText">—</div><div class="translation" id="strongerZh"></div></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn secondary" id="playStronger">朗读这句</button><button class="btn green" id="btnShadowStrong">跟读这句</button></div></div></section>
+          <section class="panel"><div class="panel-head"><div><div class="panel-title">即时反应任务</div><div class="panel-badge">先听对方一句，然后在 8 秒内用日语说出回应</div></div></div><div class="panel-body grid"><div class="outline-box"><div class="muted-note">任务模板</div><ol><li>先稳住：<strong>少し確認させてください。</strong></li><li>再聚焦：<strong>具体的にどの点でしょうか。</strong></li><li>最后推进：<strong>次にどう対応すればよろしいでしょうか。</strong></li></ol></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn" id="btnDrill">播放并开始训练</button><button class="btn secondary" id="btnNext2">随机新题</button></div></div></section>
+        </div></div></section>
+      <section class="record-grid"><section class="card"><div class="card-head"><div class="card-title">麦克风录音 + 跟读</div><p class="card-desc">录下你自己的日语，或者跟着示范句做 shadowing 训练。</p></div><div class="card-body grid"><div class="audio-card"><div style="font-weight:800;margin-bottom:6px;">当前录音目标</div><div class="muted-note" id="recordingTarget">暂未指定</div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;"><div><div style="font-size:13px;color:var(--muted);">录音时长</div><div style="font-size:28px;font-weight:800;" id="recordTime">0:00</div></div><div style="min-width:160px;width:50%;"><div class="meter"><span id="recordMeter"></span></div><div class="small">这里只做简单动画提示，不做自动评分。</div></div></div><div class="audio-actions"><button class="btn green" id="btnRecordFree">开始自由录音</button><button class="btn secondary" id="btnStopRecord">停止录音</button><button class="btn secondary" id="btnPlayRecord">播放我的录音</button><button class="btn secondary" id="btnClearRecord">清空录音</button></div><audio id="userAudio" controls style="display:none;"></audio></div><div class="audio-card"><div style="font-weight:800;margin-bottom:6px;">Shadowing 跟读模式</div><div class="muted-note" id="shadowTarget">当前未开始跟读</div><div class="small" id="shadowPhase">状态：待机</div><div class="audio-actions"><button class="btn green" id="btnShadowOpener">跟读对方这句</button><button class="btn green" id="btnShadowResponse">跟读推荐回应</button><button class="btn secondary" id="btnCancelShadow">取消跟读</button></div></div></div></section>
+      <section class="card"><div class="card-head"><div class="card-title">四档日语口语风格说明</div><p class="card-desc">切换后，系统会在不改变原意和安全边界的前提下调整语气。</p></div><div class="card-body grid"><div class="tip-box"><div class="tip-title">标准</div><div>表达完整、礼貌、清楚，适合行政、学校、医院、面试等正式场景。</div></div><div class="tip-box"><div class="tip-title">日常口语</div><div>更像现实生活中会说的自然日语，加入「すみません」「あの」「念のため」等缓和语。</div></div><div class="tip-box"><div class="tip-title">不耐烦</div><div>语气更急、更明确，会催促对方给出具体信息，但仍不辱骂、不威胁。</div></div><div class="tip-box green"><div class="tip-title">阴阳怪气</div><div>日本语境中的委婉但有边界表达：使用「確認のため」「誤解を避けたいので」「書面でも確認」把问题拉回事实和下一步。</div></div></div></section></section>
+      <section class="bottom-grid"><section class="card"><div class="card-head"><div class="card-title">实用表达库</div><p class="card-desc">不靠脏话，也能在高压中保护自己、把话说清楚。</p></div><div class="card-body"><div class="phrase-grid" id="phraseGrid"></div></div></section><section class="card"><div class="card-head"><div class="card-title">训练建议</div><p class="card-desc">帮助你把“听懂”转化成“马上回应”。</p></div><div class="card-body grid" id="tipsArea"></div></section></section>
+    </main>
+  </div>
+</div>
+<script>
+const SCENARIOS = [
+  {
+    "id": "university_admin",
+    "label": "大学行政 / 学籍手续",
+    "place": "大学事務 / 学籍手続き",
+    "context": "書類不足、窓口違い、メール不可、予約調整など、大学事務で自分の権利と手続きを守る練習。",
+    "openerCore": [
+      {
+        "jp": "書類が足りないので、今は対応できません。",
+        "zh": "材料不全，现在没法处理"
+      },
+      {
+        "jp": "こちらの窓口ではありません。先にご確認いただくべきでしたね。",
+        "zh": "这不是对的窗口，您该先确认"
+      },
+      {
+        "jp": "メールでは対応していませんので、直接お越しください。",
+        "zh": "这事不接受邮件，得亲自来"
+      },
+      {
+        "jp": "ホームページに記載がありますので、ご自身で確認していただく内容です。",
+        "zh": "网站上写了，您该自己看"
+      },
+      {
+        "jp": "来週もう一度来てください。今は対応する時間がありません。",
+        "zh": "下周再来，现在没时间"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "承知しました。具体的にどの書類が足りないのか教えていただけますか。",
+        "zh": "明白了，能具体告诉我缺哪个文件吗？"
+      },
+      {
+        "jp": "すみません。では、正しい窓口を教えていただけますでしょうか。",
+        "zh": "不好意思，那能告诉我正确的窗口在哪吗？"
+      },
+      {
+        "jp": "承知しました。直接伺う場合、どなたにお願いすればよろしいでしょうか。",
+        "zh": "明白了，亲自来的话该找谁呢？"
+      },
+      {
+        "jp": "ホームページは確認したのですが、少し分かりにくい部分がありまして、簡単にご説明いただけますか。",
+        "zh": "我看过网站但有点不清楚，能稍微说明一下吗？"
+      },
+      {
+        "jp": "お忙しいところ恐縮ですが、具体的な日時を決めていただけますでしょうか。",
+        "zh": "不好意思打扰您，能约个具体时间吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "group_work",
+    "label": "小组作业 / 课堂讨论",
+    "place": "グループ課題 / 授業ディスカッション",
+    "context": "発言量、説明の分かりやすさ、役割分担をめぐるクラス内の高圧コミュニケーション。",
+    "openerCore": [
+      {
+        "jp": "あまり参加していなかったよね。あなたの分はやり直したほうがいいかもしれない。",
+        "zh": "你没怎么参与，你那部分也许该重做"
+      },
+      {
+        "jp": "正直、何が言いたいのか全然分からないよ。",
+        "zh": "完全听不懂你想说什么"
+      },
+      {
+        "jp": "それなら授業中に発言すればよかったんじゃない？",
+        "zh": "上课时发言就好了"
+      },
+      {
+        "jp": "このテーマがよく分かっていないなら、こちらでやるから大丈夫。",
+        "zh": "你不懂这部分，我们来做就行"
+      },
+      {
+        "jp": "言葉を探している時間を待つ余裕はないんだけど。",
+        "zh": "没时间等你想词"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "参加はしています。ただ、考えをまとめる時間が少し必要なんです。",
+        "zh": "我有参与，只是需要点时间整理思路"
+      },
+      {
+        "jp": "説明し直せます。どの部分が伝わりにくかったか教えてもらえますか。",
+        "zh": "我可以重新说明，能告诉我哪部分没传达清楚吗？"
+      },
+      {
+        "jp": "話す前に考えを整理したいだけで、伝えたい意見はあります。",
+        "zh": "我只是想先理清思路再说，但有想表达的意见"
+      },
+      {
+        "jp": "この部分は私でも対応できます。背景をもう少し共有してもらえますか。",
+        "zh": "这部分我也能处理，能多分享点背景信息吗？"
+      },
+      {
+        "jp": "すぐ分かりやすく説明しますので、少しだけ時間をください。",
+        "zh": "我马上清楚说明，给我点时间"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "professor",
+    "label": "导师 / 教授沟通",
+    "place": "指導教員 / 教授とのやり取り",
+    "context": "シラバス、質問対応、レポート改善、連絡方法をめぐる丁寧で粘り強い確認。",
+    "openerCore": [
+      {
+        "jp": "その質問にはもう答えています。シラバスを確認してください。",
+        "zh": "这问题已经回答过了，看课程大纲"
+      },
+      {
+        "jp": "細かく説明するのは、私の役割ではありません。",
+        "zh": "详细解释不是我该做的"
+      },
+      {
+        "jp": "この段階で、それくらいは知っておくべきですよ。",
+        "zh": "这个阶段该知道这点"
+      },
+      {
+        "jp": "メール一通一通に答える時間はありません。",
+        "zh": "没时间回每封邮件"
+      },
+      {
+        "jp": "レポートの質がまだ足りませんね。また別の機会に話しましょう。",
+        "zh": "报告质量不够，以后再说吧"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "ありがとうございます。シラバスは確認したのですが、一点だけ不明な点があり、教えていただけますでしょうか。",
+        "zh": "谢谢，我确认过大纲了，但有一点不清楚，能教我吗？"
+      },
+      {
+        "jp": "承知しました。参考になる資料や、相談すべきご担当の方を教えていただけますか。",
+        "zh": "明白了，能告诉我参考资料或负责人是谁吗？"
+      },
+      {
+        "jp": "分かりました。不足している部分を補うための資料を教えていただけますでしょうか。",
+        "zh": "明白了，能告诉我补充资料在哪吗？"
+      },
+      {
+        "jp": "お忙しいことは承知しております。ご連絡する一番よい方法を教えていただけますでしょうか。",
+        "zh": "理解您忙，能告诉我联系您最好的方式吗？"
+      },
+      {
+        "jp": "具体的にどこを改善すべきか理解したいので、少しお時間をいただけますでしょうか。",
+        "zh": "我想具体理解该改进哪里，能给我点时间吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "label": "办公室 / 实习 / 工作",
+    "place": "職場 / インターン / 業務連携",
+    "context": "役割、理解速度、発言権を理由に押し返されたときの職場向け日本語。",
+    "openerCore": [
+      {
+        "jp": "それを聞くのは、あなたの役割ではないと思います。",
+        "zh": "这不该是你该问的吧"
+      },
+      {
+        "jp": "それはもう説明しましたよね。ちゃんとついてきてください。",
+        "zh": "已经说过了，你跟上点"
+      },
+      {
+        "jp": "インターンが意見を言う立場ではないと思います。",
+        "zh": "实习生不该发表意见吧"
+      },
+      {
+        "jp": "もう少し早く理解してほしいです。難しい話ではありませんから。",
+        "zh": "理解快点，不难"
+      },
+      {
+        "jp": "全部もう一度説明する時間はありません。",
+        "zh": "没时间重新解释了"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "承知しました。こういった質問はどなたにすればよろしいでしょうか。",
+        "zh": "明白了，这类问题该问谁呢？"
+      },
+      {
+        "jp": "すみません。私が理解できていない点をもう一度だけ教えていただけますか。",
+        "zh": "不好意思，能再说明一次我没理解的部分吗？"
+      },
+      {
+        "jp": "なるほど。ただ、私の意見も少しお役に立てるかもしれませんので、簡単にお伝えしてもよろしいでしょうか。",
+        "zh": "明白，不过我的意见也许有点用，能简单说一下吗？"
+      },
+      {
+        "jp": "進める前にきちんと理解したいので、この点だけ教えていただけますでしょうか。",
+        "zh": "我想先弄懂再继续，能说明这点吗？"
+      },
+      {
+        "jp": "繰り返しで申し訳ないのですが、もう一度ご説明いただくか、書面の資料があれば教えていただけますか。",
+        "zh": "很抱歉重复问，能再解释一次或告诉我书面资料在哪吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "supervisor",
+    "label": "上级 / 主管",
+    "place": "上司 / 主管との確認",
+    "context": "『言われた通りに』と言われた場面で、理由と期待値を丁寧に確認する練習。",
+    "openerCore": [
+      {
+        "jp": "それに疑問を持つ立場ではないと思います。",
+        "zh": "你没立场质疑这个吧"
+      },
+      {
+        "jp": "ここではこういうやり方なので、それで終わりです。",
+        "zh": "这里就这么做，没得讨论"
+      },
+      {
+        "jp": "納得できないなら、それはあなたの問題です。",
+        "zh": "不接受是你的问题"
+      },
+      {
+        "jp": "細かいことに時間をかけている余裕はありません。",
+        "zh": "没时间纠结细节"
+      },
+      {
+        "jp": "言われた通りにやれば大丈夫です。",
+        "zh": "照做就行"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "かしこまりました。正しく進めたいので、もう少し詳しく教えていただけますでしょうか。",
+        "zh": "明白了，我想做对，能多说明一点吗？"
+      },
+      {
+        "jp": "やり方は尊重しております。よりうまく対応するために、理由を理解したいだけです。",
+        "zh": "我尊重这做法，只是想理解理由以更好配合"
+      },
+      {
+        "jp": "お考えは理解しております。この決定の背景を教えていただけますか。",
+        "zh": "理解您的想法，能告诉我这决定的背景吗？"
+      },
+      {
+        "jp": "細部も大事だと思いますので、この点だけ簡単に確認させてください。",
+        "zh": "细节也很重要，让我简单确认一下这点"
+      },
+      {
+        "jp": "もちろん進めます。依頼内容を正しく理解できているか確認させてください。",
+        "zh": "当然会做，让我确认下理解的要求是否正确"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "hr_contract_salary",
+    "label": "HR / 合同 / 工资",
+    "place": "人事 / 契約 / 給与",
+    "context": "契約書、給与明細、訂正、回答期限をめぐる、感情的にならない確認。",
+    "openerCore": [
+      {
+        "jp": "契約書に書いてあります。きちんと読むべきでしたね。",
+        "zh": "合同里写了，您该好好读"
+      },
+      {
+        "jp": "今となっては変更できません。もう遅いです。",
+        "zh": "现在没法改了，太晚了"
+      },
+      {
+        "jp": "こういうミスはよくあることなので、大した問題ではありません。",
+        "zh": "这种错误常发生，没那么严重"
+      },
+      {
+        "jp": "もっと早く言っていただければよかったのですが。",
+        "zh": "早点说就好了"
+      },
+      {
+        "jp": "今のところ、それは優先事項ではありません。",
+        "zh": "这不是目前的重点"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "契約書は確認したのですが、給与明細と矛盾しているように見えるため、ご確認いただけますか。",
+        "zh": "我确认过合同了，但似乎和工资单矛盾，能查一下吗？"
+      },
+      {
+        "jp": "理解しておりますが、この点は私に実際の影響がありますので、解決策を一緒に考えていただけますでしょうか。",
+        "zh": "理解，但这点确实影响到我，能一起想解决办法吗？"
+      },
+      {
+        "jp": "よくあることだとは思いますが、私にとっては訂正していただくことが重要です。",
+        "zh": "理解这常发生，但对我来说纠正它很重要"
+      },
+      {
+        "jp": "今お伝えしますので、どのくらいでご回答をいただけそうでしょうか。",
+        "zh": "我现在反映，大概多久能有回复呢？"
+      },
+      {
+        "jp": "優先度は理解しておりますが、いつ頃ご対応いただけそうか教えていただけますでしょうか。",
+        "zh": "理解工作重点，能告诉我大概什么时候能处理吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "housing",
+    "label": "房东 / 宿舍 / 物业",
+    "place": "大家 / 寮 / 管理会社",
+    "context": "契約、修理、生活への影響、管理側の責任範囲を落ち着いて確認。",
+    "openerCore": [
+      {
+        "jp": "契約書に書いてありますので、それ以上は話しません。",
+        "zh": "合同里写了，不会再说了"
+      },
+      {
+        "jp": "理解できていないのは、こちらの問題ではありません。",
+        "zh": "您没理解不是我的问题"
+      },
+      {
+        "jp": "他の入居者からは、そのような問題は出ていません。",
+        "zh": "其他住户没这问题"
+      },
+      {
+        "jp": "今すぐ修理に行く時間はありません。",
+        "zh": "现在没时间来修"
+      },
+      {
+        "jp": "ご自身で何とかしていただくしかありませんね。",
+        "zh": "您自己想办法吧"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "契約書を再確認したのですが、該当する条項を具体的に教えていただけますか。",
+        "zh": "我重新看了合同，能告诉我具体哪条相关吗？"
+      },
+      {
+        "jp": "理解はしておりますが、この問題は生活に実際に影響していますので、相談させていただけますか。",
+        "zh": "理解，但这问题确实影响生活，能商量下吗？"
+      },
+      {
+        "jp": "そうかもしれませんが、私にとっては本当に困っておりますので、ご対応いただけますでしょうか。",
+        "zh": "也许如此，但对我来说确实困扰，能处理下吗？"
+      },
+      {
+        "jp": "お忙しいのは承知しておりますが、いつ頃お越しいただけそうでしょうか。",
+        "zh": "理解您忙，大概什么时候能来呢？"
+      },
+      {
+        "jp": "分かりました。この場合、どうすればよいか教えていただけますか。",
+        "zh": "明白了，那这种情况该怎么处理呢？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "bank",
+    "label": "银行 / 账户",
+    "place": "銀行 / 口座手続き",
+    "context": "口座種別、支店管轄、システム制限、必要書類を具体的に聞き返す場面。",
+    "openerCore": [
+      {
+        "jp": "このサービスは、お客様の口座タイプでは対応していません。",
+        "zh": "您这种账户没这项服务"
+      },
+      {
+        "jp": "口座を開設する前に確認すべきでしたね。",
+        "zh": "开户前该确认"
+      },
+      {
+        "jp": "それはこちらの支店の管轄ではありません。",
+        "zh": "这不是我们网点处理的"
+      },
+      {
+        "jp": "システム上、今はできないことになっています。",
+        "zh": "系统现在不允许"
+      },
+      {
+        "jp": "その書類がないと、こちらでは何もできません。",
+        "zh": "没那个文件什么都做不了"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "分かりました。このサービスを利用できる口座タイプを教えていただけますか。",
+        "zh": "明白了，能告诉我哪种账户能用这服务吗？"
+      },
+      {
+        "jp": "承知しました。今後同じ情報を確認するには、どこを見ればよろしいでしょうか。",
+        "zh": "明白了，以后该去哪了解这类信息？"
+      },
+      {
+        "jp": "承知しました。どちらの窓口、または支店に連絡すればよろしいでしょうか。",
+        "zh": "明白了，该联系哪个窗口呢？"
+      },
+      {
+        "jp": "システムの制限は理解しておりますが、他に取れる方法はありますでしょうか。",
+        "zh": "理解系统限制，有别的办法吗？"
+      },
+      {
+        "jp": "分かりました。具体的にどの書類が必要か教えていただけますか。",
+        "zh": "明白了，能具体说明需要什么文件吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "clinic",
+    "label": "医院 / 诊所 / 前台",
+    "place": "病院 / クリニック / 受付",
+    "context": "保険証、予約、診療科、医療説明、必要書類をめぐる受付・診療前のやり取り。",
+    "openerCore": [
+      {
+        "jp": "保険証がないと、本日の診察はできません。",
+        "zh": "没保险证，今天不能看"
+      },
+      {
+        "jp": "もっと早く予約していただくべきでしたね。",
+        "zh": "该早点预约"
+      },
+      {
+        "jp": "こちらはその診療科ではありません。",
+        "zh": "这不是对应的科室"
+      },
+      {
+        "jp": "医学的な説明を一つ一つする時間はありません。",
+        "zh": "没时间解释每个医学细节"
+      },
+      {
+        "jp": "必要な書類をすべて揃えてからお越しください。",
+        "zh": "材料齐了再来"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "分かりました。本日診察を受けるためには、どうすればよろしいでしょうか。",
+        "zh": "明白了，今天该怎么办才能看病？"
+      },
+      {
+        "jp": "承知しました。一番近い予約可能日はいつでしょうか。",
+        "zh": "明白了，最近能预约的日子是什么时候？"
+      },
+      {
+        "jp": "正しい診療科を教えていただけますでしょうか。",
+        "zh": "能告诉我对应的科室是哪个吗？"
+      },
+      {
+        "jp": "理解しております。簡単にでも、今の状態を説明していただけますか。",
+        "zh": "理解，能简单解释下现在的情况吗？"
+      },
+      {
+        "jp": "分かりました。具体的にどの書類を持参すればよろしいでしょうか。",
+        "zh": "明白了，具体该带哪些材料？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "visa_admin",
+    "label": "签证 / 外管 / 行政部门",
+    "place": "ビザ / 入管 / 行政窓口",
+    "context": "基準、期限、書類形式、処理期間、担当部署をめぐる行政窓口での確認。",
+    "openerCore": [
+      {
+        "jp": "基準を満たしていないので、却下になります。",
+        "zh": "不符合标准，被驳回"
+      },
+      {
+        "jp": "期限内に提出していただくべきでしたね。",
+        "zh": "该在期限内提交"
+      },
+      {
+        "jp": "この書類は、この形式では無効です。",
+        "zh": "这文件格式无效"
+      },
+      {
+        "jp": "処理期間については何も保証できません。",
+        "zh": "处理时长不能保证"
+      },
+      {
+        "jp": "お客様のケースは、こちらの担当ではありません。",
+        "zh": "您的情况不是我们部门处理"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "具体的にどの基準を満たしていないか教えていただけますか。修正いたします。",
+        "zh": "能具体说明哪项不符合吗，我会修正"
+      },
+      {
+        "jp": "承知しました。遅れていても追加書類の提出は可能でしょうか。",
+        "zh": "明白了，尽管延迟，能补交材料吗？"
+      },
+      {
+        "jp": "分かりました。どの形式であれば受け付けていただけますでしょうか。",
+        "zh": "明白了，什么格式能被接受？"
+      },
+      {
+        "jp": "不確かな点は理解しております。おおよその目安を教えていただけますか。",
+        "zh": "理解不确定性，能给个大致估计吗？"
+      },
+      {
+        "jp": "私のケースを担当している部署を教えていただけますでしょうか。",
+        "zh": "能告诉我处理我情况的部门是哪个吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "customer_service",
+    "label": "客服 / 退款 / 订阅",
+    "place": "カスタマーサポート / 返金 / サブスク",
+    "context": "規約、返金期限、原因確認、解約、別窓口への案内をめぐる実用表現。",
+    "openerCore": [
+      {
+        "jp": "規約上、返金はできません。",
+        "zh": "按条款不能退款"
+      },
+      {
+        "jp": "クレームの期限を過ぎていますね。",
+        "zh": "您超过申诉期限了"
+      },
+      {
+        "jp": "この問題は、おそらくお客様側の原因かと思います。",
+        "zh": "这问题可能是您那边的"
+      },
+      {
+        "jp": "すでに有効になっているプランはキャンセルできません。",
+        "zh": "已激活的订阅不能取消"
+      },
+      {
+        "jp": "それについては別の窓口にご連絡ください。",
+        "zh": "这事得联系别的部门"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "私のケースに該当する条項を、具体的に教えていただけますか。",
+        "zh": "能具体指出哪条条款适用于我的情况吗？"
+      },
+      {
+        "jp": "期限は理解しておりますが、こちらが遅れた理由があります。例外対応は可能でしょうか。",
+        "zh": "理解期限，但这是延迟的原因，能例外处理吗？"
+      },
+      {
+        "jp": "こちら側では確認した限り問題ありませんでしたので、もう一度システムをご確認いただけますか。",
+        "zh": "我这边检查过都正常，能再核查系统吗？"
+      },
+      {
+        "jp": "規約は理解しておりますが、私のような特別な場合、別の対応は可能でしょうか。",
+        "zh": "理解政策，但这种特殊情况，有别的解决方案吗？"
+      },
+      {
+        "jp": "承知しました。正しい窓口の連絡先を教えていただけますでしょうか。",
+        "zh": "明白了，能给我正确部门的联系方式吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "transport",
+    "label": "公共交通 / 查票 / 延误",
+    "place": "公共交通 / 検札 / 遅延",
+    "context": "乗車券、改札・打刻、遅延、割引、時刻表確認で冷静に説明を求める。",
+    "openerCore": [
+      {
+        "jp": "その乗車券は無効です。",
+        "zh": "您的票无效"
+      },
+      {
+        "jp": "乗る前に改札を通すべきでしたね。",
+        "zh": "上车前该验票"
+      },
+      {
+        "jp": "電車の遅延については、こちらの責任ではありません。",
+        "zh": "火车延误不是我们的问题"
+      },
+      {
+        "jp": "この割引は適用されていませんね。",
+        "zh": "这个折扣不适用"
+      },
+      {
+        "jp": "出発前に時刻を確認すべきでしたね。",
+        "zh": "出发前该查时刻表"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "なぜ無効になるのか、具体的に教えていただけますか。",
+        "zh": "能具体解释下为什么无效吗？"
+      },
+      {
+        "jp": "ここで改札が必要だとは知りませんでした。次回はどこで通せばよいでしょうか。",
+        "zh": "我不知道要在这验票，下次该在哪验？"
+      },
+      {
+        "jp": "理解しておりますが、遅延で実際に不便が生じましたので、何か対応していただけますか。",
+        "zh": "理解，但延误确实给我带来不便，能处理下吗？"
+      },
+      {
+        "jp": "次回正しい割引を受けるには、どうすればよいか教えていただけますか。",
+        "zh": "能告诉我下次怎么获得正确折扣吗？"
+      },
+      {
+        "jp": "分かりました。次回は最新の時刻表をどこで確認すればよいでしょうか。",
+        "zh": "明白了，下次该去哪查最新时刻表？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "security_police",
+    "label": "安保 / 警察 / 现场工作人员",
+    "place": "警備 / 警察 / 現場スタッフ",
+    "context": "身分証確認、立入規則、許可、現場判断への協力を安全に進める表現。",
+    "openerCore": [
+      {
+        "jp": "ここにいる権利はありません。",
+        "zh": "您不该在这"
+      },
+      {
+        "jp": "すぐに身分証を見せてください。",
+        "zh": "马上出示证件"
+      },
+      {
+        "jp": "議論する余地はありません。規則ですので。",
+        "zh": "没得讨论，这是规定"
+      },
+      {
+        "jp": "事前に許可を取るべきでしたね。",
+        "zh": "该提前申请许可"
+      },
+      {
+        "jp": "それを判断するのは、あなたの立場ではありません。",
+        "zh": "这不该由您判断"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "分かりました。この場所についての規則を詳しく教えていただけますか。",
+        "zh": "明白了，能详细说说这地方的规定吗？"
+      },
+      {
+        "jp": "こちらが身分証です。何か具体的な問題がありますか。",
+        "zh": "这是证件，有什么具体问题吗？"
+      },
+      {
+        "jp": "規則であることは理解しております。詳しい情報はどこで確認できますか。",
+        "zh": "理解是规定，能告诉我哪能查到更多信息吗？"
+      },
+      {
+        "jp": "知りませんでした。次回はどのように許可を取ればよいでしょうか。",
+        "zh": "我不知道，下次该怎么申请许可？"
+      },
+      {
+        "jp": "状況を正しく理解して、きちんと協力したいだけです。",
+        "zh": "我只是想弄清情况以便正确配合"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "neighbor_noise",
+    "label": "邻居 / 噪音 / 公共空间",
+    "place": "隣人 / 騒音 / 共用スペース",
+    "context": "騒音や共用スペースの使い方で、対立を強めずに折り合いを探す練習。",
+    "openerCore": [
+      {
+        "jp": "そんなにうるさくないと思いますよ。大げさじゃないですか。",
+        "zh": "没那么吵吧，您夸张了"
+      },
+      {
+        "jp": "昔からこうしてきたので、ルールを変える立場ではないと思います。",
+        "zh": "一直都这样，不该您改规矩"
+      },
+      {
+        "jp": "苦情を言っているのは、あなただけですよ。",
+        "zh": "只有您一个人抱怨"
+      },
+      {
+        "jp": "壁が薄いのは、こちらの責任ではありません。",
+        "zh": "墙薄不是我们的责任"
+      },
+      {
+        "jp": "気になるなら、引っ越したらどうですか。",
+        "zh": "不爽就搬走呗"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "お考えは理解しておりますが、私にとっては本当に困っておりますので、何か折り合いをつけられないでしょうか。",
+        "zh": "理解您的看法，但对我确实困扰，能找个折中办法吗？"
+      },
+      {
+        "jp": "昔からの習慣だとは思いますが、休めなくて困っておりますので、相談させてください。",
+        "zh": "理解传统，但影响我休息，能商量下吗？"
+      },
+      {
+        "jp": "そうかもしれませんが、騒音は私にとって本当に問題ですので、一定の時間以降は音量を下げていただけますか。",
+        "zh": "也许如此，但噪音确实困扰我，能在某个时间后调低音量吗？"
+      },
+      {
+        "jp": "承知しました。それでも壁が薄い中で、何か対策はありますでしょうか。",
+        "zh": "明白了，那墙薄的情况下能想想办法吗？"
+      },
+      {
+        "jp": "そうなる前に、一緒に解決策を考えたいのですが、少しお話しできますでしょうか。",
+        "zh": "我更想一起找解决办法，方便聊聊吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "restaurant_cafe",
+    "label": "餐厅 / 咖啡馆",
+    "place": "レストラン / カフェ",
+    "context": "注文内容、待ち時間、メニュー調整、店側のミス確認を穏やかに進める。",
+    "openerCore": [
+      {
+        "jp": "レシピは変えられません。これが決まりですので。",
+        "zh": "菜谱不能改，规定如此"
+      },
+      {
+        "jp": "注文の時に伝えていただくべきでしたね。",
+        "zh": "点单时该说清楚"
+      },
+      {
+        "jp": "メニューにないので、対応できません。",
+        "zh": "菜单上没有，没法做"
+      },
+      {
+        "jp": "今とても忙しいので、お待ちください。",
+        "zh": "很忙，请等"
+      },
+      {
+        "jp": "こちらのミスではありませんので、ご注文内容をもう一度ご確認ください。",
+        "zh": "不是我们的错，请再确认下单"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "分かりました。何か代わりにできることはありますか。",
+        "zh": "明白了，有什么替代选择吗？"
+      },
+      {
+        "jp": "承知しました。次回は注文時に伝えますので、今回だけ何とかしていただけますか。",
+        "zh": "明白了，下次会说清楚，这次能想想办法吗？"
+      },
+      {
+        "jp": "メニューにないことは理解しておりますが、少し調整は可能でしょうか。",
+        "zh": "理解菜单上没有，能稍微调整一下吗？"
+      },
+      {
+        "jp": "お忙しいのは承知しております。おおよそどのくらいお待ちすればよいでしょうか。",
+        "zh": "理解忙，大概要等多久？"
+      },
+      {
+        "jp": "もう一度確認しますが、こちらが注文した内容です。一緒に見ていただけますか。",
+        "zh": "我再确认下，这是我点的，能一起看看吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  },
+  {
+    "id": "interview",
+    "label": "面试 / 招聘沟通",
+    "place": "面接 / 採用コミュニケーション",
+    "context": "経験、語学力、候補者比較、フィードバック依頼に対して、自分の価値を落ち着いて伝える。",
+    "openerCore": [
+      {
+        "jp": "ご経験は、このポジションにはあまり合っていないようですね。",
+        "zh": "经验和职位不太匹配"
+      },
+      {
+        "jp": "日本語力が、この役職には十分ではないかもしれません。",
+        "zh": "日语可能不够这岗位用"
+      },
+      {
+        "jp": "もっと適した候補者が他にも多くいます。",
+        "zh": "有很多更合适的候选人"
+      },
+      {
+        "jp": "なぜ日本人ではなく、あなたを採用すべきなのでしょうか。",
+        "zh": "为什么该雇您而不是本地人？"
+      },
+      {
+        "jp": "詳しいフィードバックは差し上げられません。",
+        "zh": "没法给详细反馈"
+      }
+    ],
+    "responseCore": [
+      {
+        "jp": "ご指摘は理解しております。私の経験がこのポジションにどう活かせるか、ご説明してもよろしいでしょうか。",
+        "zh": "理解您的看法，我能解释下我的经验如何适用这个岗位吗？"
+      },
+      {
+        "jp": "語学力は継続して伸ばしておりますし、専門スキルで十分に補えると考えております。",
+        "zh": "我在持续提升语言能力，认为专业技能能很好弥补"
+      },
+      {
+        "jp": "おっしゃる通りかもしれません。私のどのような点が評価につながるとお考えでしょうか。",
+        "zh": "也许如此，您觉得我的哪方面能有优势？"
+      },
+      {
+        "jp": "異なる視点やスキルを活かせると思いますので、詳しくお話ししてもよろしいでしょうか。",
+        "zh": "我能带来不同的视角和技能，能详细说说吗？"
+      },
+      {
+        "jp": "理解いたしました。改善のために、大まかなフィードバックだけでもいただけますでしょうか。",
+        "zh": "理解，能至少给个大致反馈方便我提升吗？"
+      }
+    ],
+    "strongerCore": [
+      {
+        "jp": "このままですと問題の解決につながりにくいので、事実と次の対応を一つずつ確認させてください。",
+        "zh": "这样下去不太能解决问题，请让我逐项确认事实和下一步。"
+      },
+      {
+        "jp": "口頭だけですと誤解が生じる可能性がありますので、必要であれば書面でも確認させてください。",
+        "zh": "只口头说可能会产生误解，如有必要请允许我用书面确认。"
+      },
+      {
+        "jp": "ご事情は理解しますが、私にも実際の影響がありますので、具体的な対応方法を教えてください。",
+        "zh": "我理解您的情况，但这也实际影响到我，请告诉我具体处理方式。"
+      },
+      {
+        "jp": "感情的にしたいわけではありません。解決に必要な情報を確認したいだけです。",
+        "zh": "我不是想情绪化处理，只是想确认解决问题所需的信息。"
+      }
+    ]
+  }
+];
+const PHRASE_BANK_BASE = [
+  {
+    "title": "稳住局面",
+    "items": [
+      {
+        "jp": "少し確認させてください。",
+        "zh": "请让我确认一下。"
+      },
+      {
+        "jp": "おっしゃることは理解しました。",
+        "zh": "我理解您的意思。"
+      },
+      {
+        "jp": "誤解がないように、一度整理してもよろしいでしょうか。",
+        "zh": "为避免误解，我可以先整理一下吗？"
+      }
+    ]
+  },
+  {
+    "title": "要求具体信息",
+    "items": [
+      {
+        "jp": "具体的にどの点が問題なのか教えていただけますか。",
+        "zh": "能具体告诉我哪一点有问题吗？"
+      },
+      {
+        "jp": "次に私が取るべき対応を教えてください。",
+        "zh": "请告诉我下一步我应该怎么做。"
+      },
+      {
+        "jp": "その判断の根拠となる規則や書類を確認できますでしょうか。",
+        "zh": "能确认一下这个判断依据的规则或文件吗？"
+      }
+    ]
+  },
+  {
+    "title": "礼貌设边界",
+    "items": [
+      {
+        "jp": "お話し合いは続けたいのですが、落ち着いて事実ベースで進めたいです。",
+        "zh": "我愿意继续沟通，但希望冷静地基于事实推进。"
+      },
+      {
+        "jp": "責めたいわけではなく、解決方法を確認したいだけです。",
+        "zh": "我不是想责怪谁，只是想确认解决办法。"
+      },
+      {
+        "jp": "この点は私に実際の影響がありますので、きちんと確認させてください。",
+        "zh": "这一点确实影响到我，所以请让我认真确认。"
+      }
+    ]
+  },
+  {
+    "title": "推进解决",
+    "items": [
+      {
+        "jp": "代わりに取れる方法はありますでしょうか。",
+        "zh": "有没有替代方案？"
+      },
+      {
+        "jp": "可能であれば、書面でもご案内いただけますか。",
+        "zh": "如果可以，能用书面说明吗？"
+      },
+      {
+        "jp": "この件について、どなたに相談すればよろしいでしょうか。",
+        "zh": "关于这件事，我应该咨询谁？"
+      }
+    ]
+  }
+];
+const MODE_META={standard:{desc:'标准：表达完整、礼貌、逻辑清楚，适合正式窗口、教授、HR、医院和面试。',tags:['标准','敬语','清楚']},daily:{desc:'日常口语：更自然、更像现实生活中的说法，加入「あの」「すみません」「ちょっと」等缓冲，但不退让。',tags:['あの','すみません','ちょっと']},impatient:{desc:'不耐烦：更短、更急、更直接，明确要求具体信息或下一步，但仍保持安全边界。',tags:['早めに','具体的に','今確認']},sarcastic:{desc:'阴阳怪气：带一点委婉反讽和边界感，用“确认事实”“避免误解”“书面确认”来把话说回来。',tags:['念のため','確認ですが','そういう理解']}};
+const state={sceneId:'all',mode:'standard',baseSpeed:1,showSubtitles:false,showChinese:true,timer:8,running:false,currentScene:null,round:null,voices:[],voice:null,interval:null,isRecording:false,recordedUrl:'',recordingSeconds:0,isShadowing:false};
+const refs={recorder:null,stream:null,chunks:[],recordingTimer:null,meterTimer:null,shadowTimer:null,objectUrl:null};
+const $=id=>document.getElementById(id);const randomOf=a=>a[Math.floor(Math.random()*a.length)];const formatTime=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;const rate=(extra=0)=>Math.min(2,Math.max(.75,state.baseSpeed+extra));
+function trimJP(t){return String(t||'').replace(/\s+/g,' ').trim()}
+function styleText(text,mode,role){
+  let t=trimJP(text);
+  if(mode==='standard') return t;
+
+  // 日常口语：自然、柔和，但不退让
+  if(mode==='daily'){
+    t=t.replace(/承知しました。/g,'はい、承知しました。')
+       .replace(/分かりました。/g,'はい、分かりました。')
+       .replace(/かしこまりました。/g,'はい、かしこまりました。')
+       .replace(/いただけますでしょうか/g,'いただけますか')
+       .replace(/よろしいでしょうか/g,'よろしいですか')
+       .replace(/いたします/g,'します')
+       .replace(/おります/g,'います');
+    if(role==='opener') return 'あの、'+t;
+    if(role==='response') return 'すみません、'+t;
+    return '念のため、'+t;
+  }
+
+  // 不耐烦：句子更短、更直接、更急，但不辱骂、不威胁
+  if(mode==='impatient'){
+    t=t.replace(/いただけますでしょうか/g,'いただけますか')
+       .replace(/よろしいでしょうか/g,'いいですか')
+       .replace(/でしょうか/g,'ですか')
+       .replace(/お忙しいところ恐縮ですが、/g,'')
+       .replace(/お忙しいのは承知しておりますが、/g,'')
+       .replace(/理解しておりますが、/g,'分かっていますが、')
+       .replace(/承知しました。/g,'分かりました。')
+       .replace(/ご確認いただけますか/g,'確認してください')
+       .replace(/教えていただけますか/g,'教えてください')
+       .replace(/教えていただけますでしょうか/g,'教えてください');
+    if(role==='opener') return 'すみません、時間がないので端的に言います。'+t;
+    if(role==='response') return 'すみません、今ここで確認したいです。'+t+' 具体的にお願いします。';
+    return 'ここははっきりさせたいです。'+t+' 次にどうするのか教えてください。';
+  }
+
+  // 阴阳怪气：委婉反讽、事实确认、边界感；避免脏话和攻击
+  if(mode==='sarcastic'){
+    t=t.replace(/いただけますでしょうか/g,'いただけますか')
+       .replace(/よろしいでしょうか/g,'よろしいですか')
+       .replace(/承知しました。/g,'なるほど、承知しました。')
+       .replace(/分かりました。/g,'なるほど、分かりました。');
+    if(role==='opener') return '念のため申し上げますが、'+t+' そういう前提でお願いします。';
+    if(role==='response') return '確認ですが、'+t+' それで問題ない、という理解でよろしいですか。';
+    return '誤解があると困りますので、'+t+' 念のため、書面でも確認させてください。';
+  }
+  return t;
+}
+function createRound(scene){const i=Math.floor(Math.random()*scene.openerCore.length);const op=scene.openerCore[i];const rp=scene.responseCore[i]||randomOf(scene.responseCore);const st=randomOf(scene.strongerCore);return{opener:{jp:styleText(op.jp,state.mode,'opener'),zh:op.zh},response:{jp:styleText(rp.jp,state.mode,'response'),zh:rp.zh},stronger:{jp:styleText(st.jp,state.mode,'stronger'),zh:st.zh}}}
+function loadVoice(){if(!('speechSynthesis'in window))return;const vs=speechSynthesis.getVoices();const ja=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));state.voice=ja.find(v=>/google|natural|wavenet|online|kyoko|otoya|nanami/i.test(v.name))||ja[0]||null;const node=$('voiceStatus');node.textContent=state.voice?`语音状态：已载入日语语音 → ${state.voice.name} (${state.voice.lang})`:'语音状态：浏览器已启用 TTS，但暂未找到理想的日语语音；将尝试使用系统默认 ja-JP 朗读。'}
+function speak(text,r,onEnd){if(!('speechSynthesis'in window)){alert('当前浏览器不支持 TTS，建议使用 Chrome / Edge / Safari。');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=typeof r==='number'?r:rate();u.volume=1;if(state.voice)u.voice=state.voice;if(typeof onEnd==='function')u.onend=onEnd;speechSynthesis.speak(u)}
+function resetTimer(){if(state.interval){clearInterval(state.interval);state.interval=null}state.timer=8;state.running=false;drawTimer()}function drawTimer(){$('timerValue').textContent=`${state.timer}s`;$('timerBox').classList.toggle('running',state.running)}function startTimer(){resetTimer();state.running=true;drawTimer();state.interval=setInterval(()=>{state.timer--;if(state.timer<=0){state.timer=0;state.running=false;clearInterval(state.interval);state.interval=null}drawTimer()},1000)}
+function renderSelect(){const sel=$('sceneSelect');sel.innerHTML='<option value="all">随机全部场景</option>';SCENARIOS.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=`${s.label} / ${s.place}`;sel.appendChild(o)});sel.value=state.sceneId;$('modeSelect').value=state.mode}
+function renderMode(){const meta=MODE_META[state.mode];$('modeDesc').textContent=meta.desc;const wrap=$('modeTags');wrap.innerHTML='';meta.tags.forEach(t=>{const span=document.createElement('span');span.className='tag';span.textContent=t;wrap.appendChild(span)})}
+function buildPhraseBank(){return PHRASE_BANK_BASE.map(g=>({title:g.title,items:g.items.map(i=>({jp:styleText(i.jp,state.mode,'response'),zh:i.zh}))}))}
+function renderPhrases(){const wrap=$('phraseGrid');wrap.innerHTML='';buildPhraseBank().forEach(g=>{const div=document.createElement('div');div.className='group';div.innerHTML=`<div class="group-title">${g.title}</div>`;g.items.forEach(item=>{const b=document.createElement('button');b.className='phrase-item';b.type='button';b.innerHTML=`<div class="phrase-jp">${item.jp}</div>${state.showChinese?`<div class="phrase-zh">${item.zh}</div>`:''}`;b.onclick=()=>speak(item.jp,rate());div.appendChild(b)});wrap.appendChild(div)})}
+function renderTips(){const blocks=[{cls:'tip-box',title:'三步公式',html:'<div>① 承接信息：<strong>承知しました。</strong></div><div>② 要求具体：<strong>具体的に教えていただけますか。</strong></div><div>③ 推动解决：<strong>次にどう対応すればよろしいでしょうか。</strong></div>'},{cls:'tip-box',title:'练习顺序',html:'<ul><li>先关闭日语字幕，只听对方一句。</li><li>8 秒内用推荐回应或自己的话回答。</li><li>再打开字幕核对，并跟读 2-3 遍。</li></ul>'},{cls:'tip-box green',title:'现实里更安全的升级方式',html:'<ul><li>要求具体规则、书面说明、负责人或下一步。</li><li>保持礼貌，但不要无限解释自己。</li><li>如果感觉不安全，结束对话并寻求现场帮助。</li></ul>'}];$('tipsArea').innerHTML='';blocks.forEach(b=>{const d=document.createElement('div');d.className=b.cls;d.innerHTML=`<div class="tip-title">${b.title}</div>${b.html}`;$('tipsArea').appendChild(d)})}
+function renderMain(){const s=state.currentScene,r=state.round;$('sceneTitle').textContent=`${s.label} · ${s.place}`;$('sceneContext').textContent=s.context;$('speedLabel').textContent=`${state.baseSpeed.toFixed(2)}x`;$('switchSubtitles').classList.toggle('on',state.showSubtitles);$('switchChinese').classList.toggle('on',state.showChinese);if(state.showSubtitles){$('openerText').style.display='block';$('openerNoSubtitle').style.display='none';$('openerText').textContent=r.opener.jp}else{$('openerText').style.display='none';$('openerNoSubtitle').style.display='block'}$('openerZh').textContent=state.showChinese?r.opener.zh:'';$('responseText').textContent=r.response.jp;$('responseZh').textContent=state.showChinese?r.response.zh:'';$('strongerText').textContent=r.stronger.jp;$('strongerZh').textContent=state.showChinese?r.stronger.zh:'';renderMode();renderPhrases();renderTips();drawTimer()}
+function renew(){const pool=state.sceneId==='all'?SCENARIOS:SCENARIOS.filter(s=>s.id===state.sceneId);state.currentScene=randomOf(pool);state.round=createRound(state.currentScene);cancelShadow();resetTimer();renderMain()}
+function updateRecordingStatus(t){$('recordingStatus').textContent=`录音状态：${t}`}function setMeter(n){$('recordMeter').style.width=`${n}%`}function startMeter(){stopMeter();let n=0;refs.meterTimer=setInterval(()=>{n=(n+13)%100;setMeter(n)},180)}function stopMeter(){if(refs.meterTimer)clearInterval(refs.meterTimer);refs.meterTimer=null;setMeter(0)}function clearRecTimer(){if(refs.recordingTimer)clearInterval(refs.recordingTimer);refs.recordingTimer=null}function cleanup(){if(refs.stream){refs.stream.getTracks().forEach(t=>t.stop());refs.stream=null}refs.recorder=null}
+function setAudio(url){const a=$('userAudio');if(url){a.src=url;a.style.display='block'}else{a.removeAttribute('src');a.style.display='none'}}async function startRecording(label,target){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&typeof MediaRecorder!=='undefined')){alert('当前浏览器不支持麦克风录音。建议使用最新版 Chrome / Edge。');return false}if(state.isRecording)return false;try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});refs.stream=stream;refs.chunks=[];const mime=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'audio/webm';const rec=new MediaRecorder(stream,{mimeType:mime});refs.recorder=rec;rec.ondataavailable=e=>{if(e.data&&e.data.size>0)refs.chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(refs.chunks,{type:rec.mimeType||'audio/webm'});if(refs.objectUrl)URL.revokeObjectURL(refs.objectUrl);refs.objectUrl=URL.createObjectURL(blob);state.recordedUrl=refs.objectUrl;setAudio(state.recordedUrl);state.isRecording=false;clearRecTimer();stopMeter();updateRecordingStatus('已完成，可回放');cleanup()};rec.start();state.isRecording=true;state.recordingSeconds=0;$('recordTime').textContent='0:00';$('recordingTarget').textContent=target||'自由录音';updateRecordingStatus(label||'录音中');startMeter();refs.recordingTimer=setInterval(()=>{state.recordingSeconds++;$('recordTime').textContent=formatTime(state.recordingSeconds)},1000);return true}catch(e){console.error(e);updateRecordingStatus('无法访问麦克风，请检查权限');cleanup();return false}}
+function stopRecording(){if(refs.recorder&&refs.recorder.state!=='inactive')refs.recorder.stop();state.isRecording=false}function clearRecording(){if(refs.objectUrl)URL.revokeObjectURL(refs.objectUrl);refs.objectUrl=null;state.recordedUrl='';setAudio('');$('recordTime').textContent='0:00';$('recordingTarget').textContent='暂未指定';updateRecordingStatus('待机');stopMeter()}function playRecording(){if(state.recordedUrl)$('userAudio').play()}
+async function startShadow(text,label){if(state.isShadowing||state.isRecording)return;state.isShadowing=true;$('shadowTarget').textContent=text;$('shadowPhase').textContent='状态：准备中，先听一遍慢速示范';clearRecording();speak(text,Math.max(.85,rate(-.16)),async()=>{const ok=await startRecording(label||'跟读录音',text);if(!ok){state.isShadowing=false;$('shadowPhase').textContent='状态：录音失败';return}$('shadowPhase').textContent='状态：开始跟读，正在录音';speak(text,rate(.02));refs.shadowTimer=setTimeout(()=>{stopRecording();state.isShadowing=false;$('shadowPhase').textContent='状态：跟读完成，可以回放自己的录音'},Math.max(2600,text.length*95))})}function cancelShadow(){if(refs.shadowTimer)clearTimeout(refs.shadowTimer);refs.shadowTimer=null;if('speechSynthesis'in window)speechSynthesis.cancel();if(state.isRecording)stopRecording();state.isShadowing=false;if($('shadowPhase'))$('shadowPhase').textContent='状态：待机'}
+function bind(){ $('sceneSelect').onchange=e=>{state.sceneId=e.target.value;renew()};$('modeSelect').onchange=e=>{state.mode=e.target.value;renew()};$('speedRange').oninput=e=>{state.baseSpeed=parseFloat(e.target.value);$('speedLabel').textContent=`${state.baseSpeed.toFixed(2)}x`};$('toggleSubtitles').onclick=()=>{state.showSubtitles=!state.showSubtitles;renderMain()};$('toggleChinese').onclick=()=>{state.showChinese=!state.showChinese;renderMain()};$('btnNext').onclick=renew;$('btnNext2').onclick=renew;$('btnReset').onclick=()=>{resetTimer();cancelShadow();if('speechSynthesis'in window)speechSynthesis.cancel()};$('btnStart').onclick=()=>{startTimer();speak(state.round.opener.jp,rate(.05))};$('btnDrill').onclick=()=>{startTimer();speak(state.round.opener.jp,rate(.05))};$('playOpener').onclick=()=>speak(state.round.opener.jp,rate(.05));$('playResponse').onclick=()=>speak(state.round.response.jp,rate());$('playStronger').onclick=()=>speak(state.round.stronger.jp,rate());$('btnRecordFree').onclick=()=>startRecording('自由录音中','自由录音');$('btnStopRecord').onclick=stopRecording;$('btnPlayRecord').onclick=playRecording;$('btnClearRecord').onclick=clearRecording;$('btnShadowOpener').onclick=()=>startShadow(state.round.opener.jp,'跟读对方台词');$('btnShadowResponse').onclick=()=>startShadow(state.round.response.jp,'跟读推荐回应');$('btnShadowStrong').onclick=()=>startShadow(state.round.stronger.jp,'跟读边界表达');$('btnCancelShadow').onclick=cancelShadow;window.addEventListener('beforeunload',()=>{cancelShadow();cleanup();if(refs.objectUrl)URL.revokeObjectURL(refs.objectUrl)})}
+function init(){renderSelect();bind();renew();updateRecordingStatus('待机');if('speechSynthesis'in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}else{$('voiceStatus').textContent='语音状态：当前浏览器不支持 TTS。建议使用最新版 Chrome / Edge / Safari。'}}
+init();
+</script>
+</body>
+</html>
